@@ -29,6 +29,13 @@ local function LogInfo(message, color)
     gpu.setForeground(0xFFFFFF)
 end
 
+local function LogWarning(message)
+    gpu.setForeground(0xFFFF00)
+    local currentTime = os.date("%H:%M:%S")
+    print("[" .. currentTime .. "] " .. message)
+    gpu.setForeground(0xFFFFFF)
+end
+
 local function LogError(message)
     gpu.setForeground(0xFF0000)
     local currentTime = os.date("%H:%M:%S")
@@ -127,7 +134,7 @@ local function GetReactorStatus(layout, reactorSide)
     if #erroredSlots > 0 then
         status = false
         for _, slotNumber in ipairs(additionalReplacements) do
-            LogError("Additionally replacing Coolant Cell at index " .. slotNumber)
+            LogWarning("Additionally replacing Coolant Cell at index " .. slotNumber)
             table.insert(erroredSlots, slotNumber)
             requiresShutdown = true
         end
